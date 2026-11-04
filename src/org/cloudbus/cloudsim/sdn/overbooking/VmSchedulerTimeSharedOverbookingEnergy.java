@@ -82,17 +82,8 @@ public class VmSchedulerTimeSharedOverbookingEnergy extends VmSchedulerTimeShare
 	}
 
 	private void addUtilizationEntry() {
-		double time = CloudSim.clock();
-		double totalMips = getTotalMips();
-		double usingMips = totalMips - this.getAvailableMips();
-		if(usingMips < 0) {
-			System.err.println("addUtilizationEntry : using mips is negative, No way!");
-		}
-		if(utilizationHistories == null)
-			utilizationHistories = new ArrayList<PowerUtilizationHistoryEntry>();
-		this.utilizationHistories.add(new PowerUtilizationHistoryEntry(time, usingMips));
-	}
-	
+    		// Disabled to prevent unbounded utilization-history memory growth.
+	}	
 	private double getTotalMips() {
 		return this.getPeList().size() * this.getPeCapacity();
 	}
