@@ -508,10 +508,32 @@ public class CloudSim {
 		}
 
 		double clk = future.peek().eventTime();
-		while (!future.isEmpty() && future.peek().eventTime() == clk) {
-			dispatchEvent(future.poll());
-		}
+int sameTimeEventCount = 0;
 
+while (!future.isEmpty() && future.peek().eventTime() == clk) {
+    SimEvent event = future.poll();
+    sameTimeEventCount++;
+
+    if (sameTimeEventCount % 10000 == 0) {
+        System.out.println(
+            "EVENT DIAGNOSTIC: time=" + clk
+            + ", count=" + sameTimeEventCount
+            + ", source=" + event.getSourceId()
+            + ", destination=" + event.getDestinationId()
+            + ", tag=" + event.getTag()
+            + ", pending=" + future.size()
+        );
+    }
+
+    if (sameTimeEventCount >= 100000) {
+        throw new RuntimeException(
+            "STOPPED: Excessive events at simulation time "
+            + clk + ". Inspect EVENT DIAGNOSTIC above."
+        );
+    }
+
+    dispatchEvent(event);
+}
 		return true;
 	}
 
